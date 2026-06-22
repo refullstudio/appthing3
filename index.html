@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Send IP to Server</title>
+</head>
+<body>
+
+  <h2>Sending data to server...</h2>
+  <p id="status">Waiting...</p>
+
+  <script>
+    async function getIPAndSend() {
+      try {
+        const response = await fetch("https://api.ipify.org?format=json");
+        const data = await response.json();
+
+        const ip = data.ip;
+
+        const res = await fetch("https://f495302f-be3b-41a7-9b76-15ada2b7260b-00-13hwl8j4c1940.pike.replit.dev:3000/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "User IP: " + ip
+          })
+        });
+
+        const result = await res.json();
+
+        document.getElementById("status").textContent =
+          "Sent successfully!";
+      } catch (err) {
+        document.getElementById("status").textContent =
+          "Error sending data";
+      }
+    }
+
+    getIPAndSend();
+  </script>
+
+</body>
+</html>
